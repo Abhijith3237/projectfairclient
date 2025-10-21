@@ -1,0 +1,161 @@
+
+
+
+MONGO DB
+--------
+
+Databases used to store and manage data permenantly
+
+SQL                                                         MONGO DB
+-----------------------------------------------------------------------------------------------
+-relational /SQL dbms                                       -document oriented /no sql dbms
+-store data in table with row and column                    -store data as collection of json documents
+-uses fixed schema                                          -use dynamic schema
+-optimized for complex join and transaction                 -optimized for scalability and performance
+-support rich set of data types                             -limited set of data types
+-used in traditional business app                           -used in bigdata app and real time app
+
+MONGO DB queries
+----------------
+-show Databases:to show Databases
+-use Databases_name:to access Databases
+-show collections: to show collections created under db 
+-find():read all documents from a collection
+-read a document stored in a collection based on condition,use:findone
+-insertOne({key:value}):to insert single document
+-insertMany([{key:value},{key:value}]):to insert multiple document
+-countDocument()display total document count in a collection
+-to limit count of document read from collection ,use limit(number)
+-sort({key1/-1}):to sort document either ascending /desc based on document
+      1:ascending
+      -1:descending
+
+-to skip data while reading the document use skip(number)
+
+-comparison operators
+-----------------------------
+$eq             equal to
+$ne             not equal
+$gt             greater than
+$gte            greater than or equal
+$lt             less than
+$lte            less than or equal
+$in             matches in any array
+$nin            not in
+
+-$exists:is a query operators used to to check whether a field exist in a document or not
+-$expr: used to compare 2 fields within a document
+-updateMany/one:to update one or more document
+    -$set:to assign  value
+    -$inc:to increment value
+    -$push:to insert data into an array
+
+-deleteOne/Many: to delete one or more document
+
+-Aggregation: used to join multiple collection to get common result
+
+  syntax:db.collection_name.aggregate({
+    $lookup:{
+        from:<the collection to join with>,
+        localField:<Field in current collection>,
+        foreignField:<Field from other collection>,
+        as:name of new array field with joined docs
+    }
+  })
+
+  NODE js
+  ----------
+  -run time environment +js libraries
+  -features
+    -extreamily faster (v8)
+    -Asynchronous
+    -single threaded wit event loop 
+    -highly scalability
+    -open source
+  -Node js global object
+    -it can be accessed anywhere fron node js app without exporting/importing
+    ex:console.log(),setTimeout()
+    -node js module( file ) system: a file is reffered as module in node to access data from one file in it has to exporting
+    from there and before using in it another file it has to importing
+    -to import module -require('module name/path')
+    -to export module -module.exports/exports
+
+  -Nodejs Built-in node_modules
+    
+    -fs (file system): handling file related events
+    -http-to create http server
+    -https-to create web server
+    -crypto-providing tool like hashing ,encrypion etc.
+    -process-used to provide informtion about currently running in your node app
+    -events-works with eventEmitter
+  -process:process is a global object provided by node.js it gives you info: and control over the 
+  current running node.js process
+   -process.env:is an object inside process. it store the environment variables for your objects
+   -environment variable are key-value pairs
+  nodejs package:used to resolve common problems
+    -we have to install packages via npm
+    -it adds package.json ,package-lock.json and node_modules folder
+
+  -node js (back-end concepts)
+  - mostly used in client-server architecture
+	- REST API (http request + json data)
+	- CORS (Cross origin resource sharing)
+
+
+- EXPRESS JS --- framework of node js
+	- used in client-server architecture as a web server
+	- steps to create express server
+		- 1.Create a server folder
+		- 2.create package.json file using the command 'npm init -y'
+		- 3.update package.json script tag command as "start":"node index.js" instead of test
+		- 4.install express,cors,dotenv
+			- npm i express
+			- npm i dotenv
+			- npm i cors
+		- 5.create .env file
+		- 6.create .gitignore file and add node_modules and .env in it
+		- 7.Create index.js file
+		- 8.import express , cors and dotenv 
+		- 9.create express server using express()
+			- use cors in express server 
+			- apply default middleware in server
+			- run server in the port
+
+  JSONWEBTOKEN -JWT
+  -----------------
+
+  library used for authentication in client-server request. used to securely transfer information over the web
+
+    -generate token when login success 
+       -token creation using JWT:use sign (payload,password)
+         -payload:it is the data that we want to store inside token
+         -password:can be any data that has to define in .env file
+
+
+middleware
+------------------
+-used to controll request-response cycle in server .before resolving a request server can perform any task (authentication ,data and format changing etc...) using middleware 
+-middleware are function with 3 arguments they are req,res,and next
+  -req-will give you client request
+  -res-object will give you response from server
+  -next - method used to control request
+-middleware can be of 2 types
+   -application specific: middleware will active for all client request
+   -router specific:middleware will active for only selected route/path
+-to set authorization using middleware
+   -create a folder
+   -create a js file inside the folder
+   -token verify using jwt: verify(token,password),return a response else throw an error
+
+MULTER-NODE JS MIDDLEWARE FR HANDLING MULTIPART/FORM Databases
+-----------------------------------------------------------------
+-multer add body and file key to req object
+-install multer using npm i multer
+-multer can used to define storage space for uploaded file
+-to handle multipart/formdata request using multer
+    -create js file inside middle 
+
+
+
+
+
